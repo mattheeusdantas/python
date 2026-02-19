@@ -3,25 +3,28 @@ from plotly.graph_objects import Figure
 from functions.download import download_data
 
 
-def plot_ts(ticker:str) -> Figure:
-  """Plot historical stock data using.
 
-    Parameters
-    ----------
-    ticker : str
-       Stock ticker symbol.
+def plot_ts(ticker: str) -> Figure:
+      """Plot historical stock data using.
 
-    Returns
-    -------
-    Figure
-       A plotly graph
-    """
+         Parameters
+      ----------  
+      ticker : str
+      Stock ticker symbol.
 
-    df = download_data(ticker)
+      Returns
+      -------
+      Figure
+      A plotly graph
+      """
 
-   fig = px.line(
-        df, x = 'Date', y = 'Close',
-        title = f'{ticker} Stock Price'
-    )
+      df = download_data(ticker)
 
-    return fig
+      fig = px.line(
+         df,
+         x = "Date",
+         y = "Close",
+         title = f'{ticker} Stock Price'
+      )
+
+      return fig
